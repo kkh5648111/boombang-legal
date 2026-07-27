@@ -53,7 +53,7 @@ footer.site{border-top:1px solid var(--line);margin-top:48px;padding-top:20px;co
 """
 
 FOOTER = ("붐뱅(BOOMBANG) · 대표 김규홍 · 사업자등록번호 232-63-00790 · "
-          "boombang94@naver.com")
+          "playboombang@naver.com")
 
 
 def page(title, body_html, sub=True):
@@ -88,6 +88,8 @@ def build_doc(md_name, out_name, title):
 (ROOT / "style.css").write_text(CSS, encoding="utf-8")
 build_doc("privacy.md", "privacy.html", "개인정보처리방침 | 붐뱅(BOOMBANG)")
 build_doc("terms.md", "terms.html", "서비스 이용약관 | 붐뱅(BOOMBANG)")
+build_doc("account-deletion.md", "account-deletion.html",
+          "계정 및 데이터 삭제 요청 | 붐뱅(BOOMBANG)")
 
 index_body = """<div class="hero">
 <h1>붐뱅 법무 안내</h1>
@@ -96,6 +98,7 @@ index_body = """<div class="hero">
 <div class="cards">
 <a class="card" href="privacy.html"><b>개인정보처리방침</b><span>어떤 정보를 어떻게 수집·이용·보관·파기하는지</span></a>
 <a class="card" href="terms.html"><b>서비스 이용약관</b><span>서비스 이용에 관한 회사와 이용자의 권리·의무</span></a>
+<a class="card" href="account-deletion.html"><b>계정 및 데이터 삭제 요청</b><span>회원탈퇴 방법과 데이터 삭제 요청 절차</span></a>
 </div>"""
 (ROOT / "index.html").write_text(page("붐뱅(BOOMBANG) 법무 안내", index_body, sub=False),
                                  encoding="utf-8")
